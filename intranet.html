@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Servicios Contables y Administrativos - Intranet Clientes</title>
+        <link rel="stylesheet" href="estilos/estilos.css">
+    </head>
+    <body>
+        <header>
+            <div class="contenedor limpiar">
+                <div class="header-logo">
+                    <a href="index.html">
+                        <img src="imagenes/logo.jpg" alt="Logo" height="42">
+                    </a>
+                </div>
+                <a href="javascript:void(0);" class="icono-menu-movil" onclick="alternarMenuResponsive()">&#9776;</a>
+                <nav id="menuPrincipal">
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li class="menu-dropdown">
+                            <a href="nosotros.html">Nosotros &#9662;</a>
+                            <ul class="submenu">
+                                <li><a href="nosotros.html">Quiénes Somos</a></li>
+                                <li><a href="clientes.html">Clientes y Casos</a></li>
+                                <li><a href="noticias.html">Noticias</a></li>
+                                <li><a href="cronograma.html">Cronograma 2026</a></li>
+                                <li><a href="recursos.html">Recursos</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="servicios.html">Servicios</a></li>
+                        <li><a href="reclutamiento.html">Reclutamiento</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li class="menu-dropdown">
+                            <a href="calculadora.html" class="activo">Herramientas &#9662;</a>
+                            <ul class="submenu">
+                                <li><a href="calculadora.html">Calculadora de Honorarios</a></li>
+                                <li><a href="planillas.html">Simulador de Planillas</a></li>
+                                <li><a href="tributos.html">Simulador Tributario</a></li>
+                                <li><a href="liquidacion.html">Liquidación y CTS</a></li>
+                                <li><a href="intranet.html">Intranet Clientes</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="aviso-marquesina">
+            <marquee behavior="scroll" direction="left">
+                Portal Exclusivo de Clientes: Consulte, registre, edite, ordene y liquide sus declaraciones PDT 621 y PLAME en línea.
+            </marquee>
+        </div>
+
+        <section class="banner">
+            <div class="contenedor">
+                <h2>Intranet y Portal de Clientes</h2>
+                <p>Acceso seguro para empresas afiliadas a nuestros servicios de gestión contable, declaraciones y planillas.</p>
+            </div>
+        </section>
+
+        <div class="contenedor seccion-principal">
+            <main>
+                <div id="cajaLogin" class="bloque-blanco">
+                    <h2>Iniciar Sesión</h2>
+                    <hr />
+                    <p>Ingrese su número de RUC y clave asignada por el estudio contable:</p>
+                    <br />
+
+                    <form id="formLogin">
+                        <div class="grupo-input">
+                            <label for="inputRuc">Número de RUC (11 dígitos):</label>
+                            <input type="text" id="inputRuc" maxlength="11" placeholder="Ej. 11111111111" required>
+                        </div>
+
+                        <div class="grupo-input">
+                            <label for="inputClave">Clave de Acceso:</label>
+                            <input type="password" id="inputClave" placeholder="Ingrese su contraseña" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;">
+                        </div>
+
+                        <div class="acciones-formulario">
+                            <button type="button" id="btnIngresar" class="btn">Ingresar al Portal</button>
+                            <button type="button" id="btnRecuperar" class="btn btn-secundario">Olvidé mi Clave</button>
+                        </div>
+                    </form>
+
+                    <div style="margin-top: 20px; background-color: #f4f6f8; padding: 12px; border-left: 4px solid #3399cc; font-size: 13px;">
+                        <strong>Credenciales de prueba para evaluación:</strong><br />
+                        RUC: <code>11111111111</code> | Clave: <code>1234</code><br />
+                        RUC: <code>22222222222</code> | Clave: <code>admin</code>
+                    </div>
+                </div>
+
+                <div id="panelCliente" class="bloque-blanco" style="display: none;">
+                    <div class="panel-cabecera-flex">
+                        <h2 id="bienvenidaEmpresa" style="margin: 0;"></h2>
+                        <button type="button" id="btnCerrarSesion" class="btn btn-secundario">Cerrar Sesión</button>
+                    </div>
+                    <hr />
+                    <p id="datosRegimenCliente" style="font-size: 14px; margin-bottom: 15px;"></p>
+
+                    <div id="avisoEdicionIntranet" class="aviso-edicion">
+                        <strong>Modo Edición Activo:</strong> Está modificando una obligación tributaria del cliente.
+                    </div>
+
+                    <form id="formObligacion" style="background-color: #f8fafc; padding: 14px; border: 1px solid #dce5ec; border-radius: 6px; margin-bottom: 18px;">
+                        <h3 id="tituloFormObligacion" style="margin-bottom: 10px;">Registrar Nueva Obligación / Tributo</h3>
+                        <div class="grid-formulario">
+                            <div class="grupo-input">
+                                <label for="periodoObligacion">Periodo Tributario:</label>
+                                <input type="text" id="periodoObligacion" placeholder="Ej. Diciembre 2026" required>
+                            </div>
+
+                            <div class="grupo-input">
+                                <label for="tributoObligacion">Tributo / Obligación:</label>
+                                <input type="text" id="tributoObligacion" placeholder="Ej. PDT 621 IGV - Renta" required>
+                            </div>
+
+                            <div class="grupo-input">
+                                <label for="montoObligacion">Monto Base (S/):</label>
+                                <input type="number" id="montoObligacion" min="1" step="0.01" placeholder="Ej. 1250.00" required>
+                            </div>
+
+                            <div class="grupo-input">
+                                <label for="estadoObligacion">Estado:</label>
+                                <select id="estadoObligacion">
+                                    <option value="Pendiente">Pendiente</option>
+                                    <option value="Pagado">Pagado</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="acciones-formulario">
+                            <button type="button" id="btnGuardarObligacion" class="btn">Insertar Obligación</button>
+                            <button type="button" id="btnCancelarEdicionIntranet" class="btn btn-secundario" style="display: none;">Cancelar Edición</button>
+                            <button type="button" id="btnAbrirModal" class="btn btn-secundario">Ver Constancia de Cumplimiento</button>
+                        </div>
+                    </form>
+
+                    <h3>Estado de Declaraciones Mensuales (PDT 621 / PLAME)</h3>
+
+                    <div class="barra-herramientas-crud">
+                        <div class="grupo-input">
+                            <label for="buscadorIntranet">Buscar (Periodo o Tributo):</label>
+                            <input type="text" id="buscadorIntranet" placeholder="Ej. Octubre, PLAME, 621...">
+                        </div>
+
+                        <div class="grupo-input">
+                            <label for="filtroEstadoIntranet">Filtrar por Estado:</label>
+                            <select id="filtroEstadoIntranet">
+                                <option value="TODOS">Todos</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Pagado">Pagado</option>
+                            </select>
+                        </div>
+
+                        <div class="grupo-input">
+                            <label for="criterioOrdenIntranet">Ordenar por:</label>
+                            <div style="display: flex; gap: 6px;">
+                                <select id="criterioOrdenIntranet">
+                                    <option value="monto-desc">Monto (Mayor a Menor)</option>
+                                    <option value="monto-asc">Monto (Menor a Mayor)</option>
+                                    <option value="tributo-asc">Tributo (A - Z)</option>
+                                    <option value="estado-asc">Estado (Pagado / Pendiente)</option>
+                                </select>
+                                <button type="button" id="btnOrdenarIntranet" class="btn" style="padding: 8px 12px; white-space: nowrap;">Ordenar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Periodo</th>
+                                    <th>Tributo / Obligación</th>
+                                    <th>Monto (S/)</th>
+                                    <th>Estado</th>
+                                    <th>Opciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaDeclaracionesCliente">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="caja-resultado" style="display: block;">
+                        <h3>Resumen Financiero y Matriz de Cumplimiento</h3>
+                        <hr />
+                        <div class="grid-kpis">
+                            <div class="tarjeta-kpi">
+                                <span>Obligaciones Listadas</span>
+                                <strong id="kpiTotalObligaciones">0</strong>
+                            </div>
+                            <div class="tarjeta-kpi">
+                                <span>Total Pagado</span>
+                                <strong id="kpiTotalPagado">S/ 0.00</strong>
+                            </div>
+                            <div class="tarjeta-kpi">
+                                <span>Saldo Pendiente</span>
+                                <strong id="kpiSaldoPendiente">S/ 0.00</strong>
+                            </div>
+                        </div>
+
+                        <h4 class="subtitulo-matriz">Matriz Bidimensional: Estado de Obligaciones &times; Monto Acumulado</h4>
+                        <div class="tabla-contenedor" style="margin-bottom: 0;">
+                            <table class="tabla-matriz">
+                                <thead>
+                                    <tr>
+                                        <th>Estado Tributario</th>
+                                        <th>Cantidad</th>
+                                        <th>Monto Total (S/)</th>
+                                        <th>Participación (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cuerpoMatrizIntranet">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <aside>
+                <h3>Herramientas</h3>
+                <ul>
+                    <li><a href="calculadora.html">Calculadora de Honorarios</a></li>
+                    <li><a href="planillas.html">Simulador de Planillas</a></li>
+                    <li><a href="tributos.html">Simulador Tributario</a></li>
+                    <li><a href="liquidacion.html">Liquidación y CTS</a></li>
+                    <li><a href="intranet.html" class="activo">Intranet Clientes</a></li>
+                </ul>
+                <div id="caja-atencion">
+                    <h3>Soporte Técnico</h3>
+                    <p>Si aún no cuenta con usuario para la intranet, solicítelo a su contador asignado.</p>
+                    <br />
+                    <a href="contacto.html" class="btn btn-bloque">Solicitar Acceso</a>
+                </div>
+            </aside>
+        </div>
+
+        <div id="modalConstancia" class="modal-fondo">
+            <div class="modal-contenido">
+                <button type="button" id="btnCerrarModal" class="modal-cerrar">&times;</button>
+                <h3 style="color: #103754; margin-bottom: 10px;">Constancia Digital de Cumplimiento</h3>
+                <hr style="border: 0; border-top: 1px solid #e0e0e0; margin-bottom: 15px;" />
+                <p id="modalEmpresaTexto" style="font-size: 14px; margin-bottom: 8px;"></p>
+                <p id="modalRucTexto" style="font-size: 14px; margin-bottom: 8px;"></p>
+                <p id="modalEstadoTexto" style="font-size: 14px; margin-bottom: 8px;"></p>
+                <p id="modalResumenMontoTexto" style="font-size: 14px; margin-bottom: 15px;"></p>
+                <div style="background-color: #e9f2f9; padding: 10px; border-radius: 4px; font-size: 12px; color: #103754;">
+                    Documento generado electrónicamente por el sistema de gestión contable — Ejercicio 2026.
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="contenedor footer-grid">
+                <div class="footer-col">
+                    <h3>Nuestras Oficinas</h3>
+                    <p style="font-size: 13px; margin-bottom: 10px; color: #ccc;">Atención a nivel nacional para formalización y gestión contable.</p>
+                    <ul class="footer-enlaces">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="servicios.html">Nuestros Servicios</a></li>
+                        <li><a href="calculadora.html">Calculadora de Honorarios</a></li>
+                        <li><a href="contacto.html">Libro de Reclamaciones</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contacto y Central</h3>
+                    <p style="font-size: 13px; margin-bottom: 6px;">📞 Lima: (01) 451-9820</p>
+                    <p style="font-size: 13px; margin-bottom: 6px;">💬 WhatsApp: +51 999 888 777</p>
+                    <p style="font-size: 13px; margin-bottom: 6px;">✉️ Email: contacto@consultoria.pe</p>
+                    <p style="font-size: 13px;">🕒 Lun - Vie: 8:30 a.m. a 6:00 p.m.</p>
+                </div>
+
+                <div class="footer-col text-center">
+                    <h3>Compromiso</h3>
+                    <p style="font-size: 13px; margin-bottom: 12px; color: #ccc;">Conforme a las normativas vigentes de protección al consumidor.</p>
+                    <a href="contacto.html#reclamaciones" class="enlace-libro" style="display: inline-block; text-align: center;">
+                        <img src="imagenes/libro.jpg" alt="Libro de Reclamaciones" style="width: 90px; margin: 0 auto 8px auto; display: block; border-radius: 4px;">
+                        <span style="font-size: 11px; color: #3399cc; text-decoration: underline;">Libro de Reclamaciones</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="contenedor">
+                    <p>&copy; 2026 Asesoría & Consultoría Contable - Taller de Programación Web. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </footer>
+
+        <script src="js/intranet.js"></script>
+        <script src="js/navegacion.js"></script>
+    </body>
+</html>

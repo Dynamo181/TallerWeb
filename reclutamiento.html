@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Servicios Contables y Administrativos - Reclutamiento</title>
+        <link rel="stylesheet" href="estilos/estilos.css">
+    </head>
+    <body>
+        <header>
+            <div class="contenedor limpiar">
+                <div class="header-logo">
+                    <a href="index.html">
+                        <img src="imagenes/logo.jpg" alt="Logo Asesoría y Consultoría" height="42">
+                    </a>
+                </div>
+                <a href="javascript:void(0);" class="icono-menu-movil" onclick="alternarMenuResponsive()">&#9776;</a>
+                <nav id="menuPrincipal">
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li class="menu-dropdown">
+                            <a href="nosotros.html">Nosotros &#9662;</a>
+                            <ul class="submenu">
+                                <li><a href="nosotros.html">Quiénes Somos</a></li>
+                                <li><a href="clientes.html">Clientes y Casos</a></li>
+                                <li><a href="noticias.html">Noticias</a></li>
+                                <li><a href="cronograma.html">Cronograma 2026</a></li>
+                                <li><a href="recursos.html">Recursos</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="servicios.html">Servicios</a></li>
+                        <li><a href="reclutamiento.html" class="activo">Reclutamiento</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li class="menu-dropdown">
+                            <a href="calculadora.html">Herramientas &#9662;</a>
+                            <ul class="submenu">
+                                <li><a href="calculadora.html">Calculadora de Honorarios</a></li>
+                                <li><a href="planillas.html">Simulador de Planillas</a></li>
+                                <li><a href="tributos.html">Simulador Tributario</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="aviso-marquesina">
+            <marquee behavior="scroll" direction="left">
+                Convocatorias abiertas: Buscamos nuevos talentos para puestos contables y administrativos. Postula completando el formulario.
+            </marquee>
+        </div>
+
+        <section class="banner">
+            <div class="contenedor">
+                <h2>Reclutamiento y Selección de Personal</h2>
+                <p>Conectamos a las empresas con los mejores perfiles administrativos, contables y de gestión operativa.</p>
+            </div>
+        </section>
+
+        <div class="contenedor seccion-principal">      
+            <main>
+                <div class="bloque-blanco">
+                    <h2>Servicio de Selección de Talento</h2>
+                    <hr />
+                    <p>Nos encargamos del proceso integral de contratación para su empresa, garantizando que el personal cumpla con las competencias técnicas y laborales requeridas.</p>
+                    <br />
+                    <p>Nuestras etapas de selección incluyen:</p>
+                    <ul>
+                        <li>Elaboración del perfil de puesto y publicación de la vacante.</li>
+                        <li>Filtro curricular y verificación de referencias laborales.</li>
+                        <li>Evaluaciones psicotécnicas y entrevistas por competencias.</li>
+                        <li>Presentación de terna final con informe detallado del postulante.</li>
+                    </ul>
+                </div>
+
+                <div class="bloque-blanco">
+                    <h3>Vacantes Disponibles</h3>
+                    <hr />
+                    <p>Lista de convocatorias laborales activas para este mes:</p>
+                    <br />            
+                    <table border="2" cellpadding="8" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Puesto Requerido</th>
+                                <th>Área</th>
+                                <th>Modalidad</th>
+                                <th>Vacantes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>REC-01</td>
+                                <td>Asistente Contable</td>
+                                <td>Contabilidad y Tributos</td>
+                                <td>Presencial</td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td>REC-02</td>
+                                <td>Analista de Planillas</td>
+                                <td>Recursos Humanos</td>
+                                <td>Híbrido</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td>REC-03</td>
+                                <td>Auxiliar Administrativo</td>
+                                <td>Administración General</td>
+                                <td>Presencial</td>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td>REC-04</td>
+                                <td>Practicante Pre-Profesional</td>
+                                <td>Finanzas</td>
+                                <td>Remoto</td>
+                                <td>2</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bloque-blanco">
+                    <h3>Ficha de Postulación Laboral</h3>
+                    <hr />
+                    <p>Complete sus datos personales y seleccione la convocatoria a la que postula:</p>
+                    <br />              
+                    <form action="reclutamiento.html" method="post">
+                        <fieldset>
+                            <legend>Datos Personales</legend>
+                            <p>Nombres Completos:<br>
+                                <input type="text" name="nombres" size="40" placeholder="Ingrese sus nombres" required>
+                            </p>
+                            <p>Apellidos Completos:<br>
+                                <input type="text" name="apellidos" size="40" placeholder="Ingrese sus apellidos" required>
+                            </p>
+                            <p>Correo Electrónico:<br>
+                                <input type="email" name="correo" size="40" placeholder="ejemplo@correo.com" required>
+                            </p>
+                            <p>Teléfono o Celular:<br>
+                                <input type="tel" name="telefono" size="20" placeholder="999888777" required>
+                            </p>
+                            <p>Número de DNI:<br>
+                                <input type="text" name="dni" size="15" placeholder="8 dígitos" required>
+                            </p>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Datos de la Postulación</legend>
+                            <p>Puesto al que postula:<br>
+                                <select name="puesto" required>
+                                    <option value="">-- Seleccione una vacante --</option>
+                                    <option value="REC-01">REC-01: Asistente Contable</option>
+                                    <option value="REC-02">REC-02: Analista de Planillas</option>
+                                    <option value="REC-03">REC-03: Auxiliar Administrativo</option>
+                                    <option value="REC-04">REC-04: Practicante Pre-Profesional</option>
+                                </select>
+                            </p>
+                            <p>Nivel de Estudios:<br>
+                                <input type="radio" name="estudios" value="estudiante" required> Estudiante
+                                <input type="radio" name="estudios" value="egresado"> Egresado
+                                <input type="radio" name="estudios" value="titulado"> Titulado
+                            </p>
+                            <p>Adjuntar CV (formato PDF):<br>
+                                <input type="file" name="cv" required>
+                            </p>
+                            <p>Expectativa Salarial (S/.):<br>
+                                <input type="number" name="pretension" min="1000" placeholder="Monto en soles">
+                            </p>
+                            <p>Breve presentación o experiencia:<br>
+                                <textarea name="presentacion" rows="4" cols="45" placeholder="Describa brevemente su experiencia en el área"></textarea>
+                            </p>
+                            <p>
+                                <input type="checkbox" name="terminos" required> Declaro que toda la información ingresada es verídica.
+                            </p>
+                        </fieldset>
+
+                        <p>
+                            <input type="submit" value="Enviar Postulación" class="btn">
+                            <input type="reset" value="Limpiar Campos" class="btn btn-secundario">
+                        </p>
+                    </form>
+                </div>
+            </main>
+
+            <aside>
+                <h3>Navegación</h3>
+                <ul>
+                    <li><a href="index.html">Página de Inicio</a></li>
+                    <li><a href="servicios.html">Servicios Contables</a></li>
+                    <li><a href="calculadora.html">Calculadora de Honorarios</a></li>
+                    <li><a href="contacto.html">Consultas y Citas</a></li>
+                    <li><a href="nosotros.html">Ingreso a la Intranet</a></li>
+                </ul>
+                <div id="caja-atencion">
+                    <h3>Contacto RRHH</h3>
+                    <p>¿Dudas sobre el proceso?</p>
+                    <p>Escríbenos a:</p>
+                    <p><strong>rrhh@consultoria.pe</strong></p>
+                    <br />
+                    <a href="contacto.html" class="btn btn-bloque">Escríbenos</a>
+                </div>
+            </aside>
+        </div>
+
+        <footer>
+            <div class="contenedor footer-grid">
+                <div class="footer-col">
+                    <h3>Nuestras Oficinas</h3>
+                    <p style="font-size: 13px; margin-bottom: 10px; color: #ccc;">Atención a nivel nacional para formalización y gestión contable.</p>
+                    <ul class="footer-enlaces">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="servicios.html">Nuestros Servicios</a></li>
+                        <li><a href="calculadora.html">Calculadora de Honorarios</a></li>
+                        <li><a href="contacto.html">Libro de Reclamaciones</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contacto y Central</h3>
+                    <p style="font-size: 13px; margin-bottom: 6px;">📞 Lima: (01) 451-9820</p>
+                    <p style="font-size: 13px; margin-bottom: 6px;">💬 WhatsApp: +51 999 888 777</p>
+                    <p style="font-size: 13px; margin-bottom: 6px;">✉️ Email: contacto@consultoria.pe</p>
+                    <p style="font-size: 13px;">🕒 Lun - Vie: 8:30 a.m. a 6:00 p.m.</p>
+                </div>
+
+                <div class="footer-col text-center">
+                    <h3>Compromiso</h3>
+                    <p style="font-size: 13px; margin-bottom: 12px; color: #ccc;">Conforme a las normativas vigentes de protección al consumidor.</p>
+                    <a href="contacto.html#reclamaciones" class="enlace-libro" style="display: inline-block; text-align: center;">
+                        <img src="imagenes/libro.jpg" alt="Libro de Reclamaciones" style="width: 90px; margin: 0 auto 5px auto; display: block;">
+                        <span style="font-size: 11px; color: #3399cc; text-decoration: underline;">Libro de Reclamaciones</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="contenedor">
+                    <p>&copy; 2026 Asesoría &amp; Consultoría Contable - Taller de Programación Web. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </footer>
+        <script src="js/navegacion.js"></script>
+    </body>
+</html>

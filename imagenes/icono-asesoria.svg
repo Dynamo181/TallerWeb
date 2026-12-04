@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="titulo">
+  <title id="titulo">Icono de asesoría contable</title>
+  <rect width="96" height="96" rx="18" fill="#e8f4fb"/>
+  <path d="M48 14 76 25v20c0 18-11 32-28 37C31 77 20 63 20 45V25l28-11Z" fill="#103754"/>
+  <path d="m34 47 9 9 20-22" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+</svg>

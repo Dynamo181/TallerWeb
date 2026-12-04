@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Servicios Contables y Administrativos - Calculadora</title>
+        <link rel="stylesheet" href="estilos/estilos.css">
+    </head>
+    <body>
+        <header>
+            <div class="contenedor limpiar">
+                <div class="header-logo">
+                    <a href="index.html">
+                        <img src="imagenes/logo.jpg" alt="Logo" height="42">
+                    </a>
+                </div>
+                <a href="javascript:void(0);" class="icono-menu-movil" onclick="alternarMenuResponsive()">&#9776;</a>
+                <nav id="menuPrincipal">
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li class="menu-dropdown">
+                            <a href="nosotros.html">Nosotros &#9662;</a>
+                            <ul class="submenu">
+                                <li><a href="nosotros.html">Quiénes Somos</a></li>
+                                <li><a href="clientes.html">Clientes y Casos</a></li>
+                                <li><a href="noticias.html">Noticias</a></li>
+                                <li><a href="cronograma.html">Cronograma 2026</a></li>
+                                <li><a href="recursos.html">Recursos</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="servicios.html">Servicios</a></li>
+                        <li><a href="reclutamiento.html">Reclutamiento</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li class="menu-dropdown">
+                            <a href="calculadora.html" class="activo">Herramientas &#9662;</a>
+                            <ul class="submenu">
+                                <li><a href="calculadora.html">Calculadora de Honorarios</a></li>
+                                <li><a href="planillas.html">Simulador de Planillas</a></li>
+                                <li><a href="tributos.html">Simulador Tributario</a></li>
+                                <li><a href="liquidacion.html">Liquidación y CTS</a></li>
+                                <li><a href="intranet.html">Intranet Clientes</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="aviso-marquesina">
+            <marquee behavior="scroll" direction="left">
+                Simulador de Honorarios: Estime el costo de sus servicios contables y tributarios al instante.
+            </marquee>
+        </div>
+
+        <section class="banner">
+            <div class="contenedor">
+                <h2>Calculadora de Honorarios Profesionales</h2>
+                <p>Estime el presupuesto de su asesoría contable o constitución de empresa aplicando nuestra lógica automatizada.</p>
+            </div>
+        </section>
+
+        <div class="contenedor seccion-principal">
+            <main>        
+                <div class="bloque-blanco caja-guia-animada">
+                    <div class="guia-texto">
+                        <h3>💡 Guía Rápida de Tarifas Base</h3>
+                        <hr />
+                        <p style="font-size: 13px; color: #555;">Nuestros honorarios estándar para el ejercicio 2026 consideran los siguientes importes de referencia:</p>
+                        <ul style="font-size: 13px; color: #444; margin-top: 8px;">
+                            <li><strong>Constitución de Empresa:</strong> S/ 1,500</li>
+                            <li><strong>Asesoría Tributaria Mensual:</strong> S/ 800</li>
+                            <li><strong>Declaración Jurada Anual:</strong> S/ 500</li>
+                            <li><em>Nota: Más de 5 trabajadores aplica un recargo operativo.</em></li>
+                        </ul>
+                    </div>
+                    <div class="guia-video">
+                        <div class="multimedia-box" style="margin: 0;">
+                            <video autoplay muted loop playsinline width="100%" style="border-radius: 4px; display: block;">
+                                <source src="video/video2.mp4" type="video/mp4">
+                                Su navegador no soporta la reproducción de video HTML5.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+                <div class="bloque-blanco">
+                    <h2>Simulador de Cotización en Línea</h2>
+                    <hr />
+                    <p>Complete los siguientes datos para calcular el costo estimado de su servicio:</p>
+                    <br />
+
+                    <form id="formCalculadora">
+                        <div class="grupo-input">
+                            <label for="tipoServicio">Seleccione el Servicio:</label>
+                            <select id="tipoServicio" required>
+                                <option value="">-- Seleccione una opción --</option>
+                                <option value="1500">Constitución de Empresa (S.A.C. / E.I.R.L.) - S/ 1,500</option>
+                                <option value="800">Asesoría Tributaria Mensual - S/ 800</option>
+                                <option value="500">Declaración Jurada Anual - S/ 500</option>
+                            </select>
+                        </div>
+
+                        <div class="grupo-input">
+                            <label for="numTrabajadores">Número de trabajadores a gestionar:</label>
+                            <input type="number" id="numTrabajadores" min="0" value="0" required>
+                        </div>
+
+                        <div class="grupo-input">
+                            <label>
+                                <input type="checkbox" id="urgente"> Servicio exprés / Urgente (+S/ 200)
+                            </label>
+                        </div>
+
+                        <button type="button" id="btnCalcular" class="btn">Calcular Cotización</button>
+                    </form>
+
+                    <div id="resultadoCotizacion" class="caja-resultado">
+                        <h3>Resumen de Cotización</h3>
+                        <hr />
+                        <p id="detalleCliente"></p>
+                        <p id="montoSubtotal"></p>
+                        <p id="montoIgv"></p>
+                        <h4 id="montoTotal"></h4>
+                    </div>
+                </div>
+            </main>
+
+            <aside>
+                <h3>Navegación</h3>
+                <ul>
+                    <li><a href="index.html">Página de Inicio</a></li>
+                    <li><a href="servicios.html">Servicios Contables</a></li>
+                    <li><a href="reclutamiento.html">Área de Reclutamiento</a></li>
+                    <li><a href="contacto.html">Consultas y Citas</a></li>
+                    <li><a href="calculadora.html" class="activo">Calculadora de Honorarios</a></li>
+                </ul>
+                <div id="caja-atencion">
+                    <h3>Asesoría Inmediata</h3>
+                    <p>¿Tiene dudas con el presupuesto o requiere un plan corporativo a medida?</p>
+                    <br />
+                    <a href="contacto.html" class="btn btn-bloque">Escríbenos</a>
+                </div>
+            </aside>
+        </div>
+
+        <footer>
+            <div class="contenedor footer-grid">
+                <!-- Columna 1: Enlaces rápidos y sedes -->
+                <div class="footer-col">
+                    <h3>Nuestras Oficinas</h3>
+                    <p style="font-size: 13px; margin-bottom: 10px; color: #ccc;">Atención a nivel nacional para formalización y gestión contable.</p>
+                    <ul class="footer-enlaces">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="servicios.html">Nuestros Servicios</a></li>
+                        <li><a href="calculadora.html">Calculadora de Honorarios</a></li>
+                        <li><a href="contacto.html">Libro de Reclamaciones</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 2: Contacto Corporativo -->
+                <div class="footer-col">
+                    <h3>Contacto y Central</h3>
+                    <p style="font-size: 13px; margin-bottom: 6px;">📞 Lima: (01) 451-9820</p>
+                    <p style="font-size: 13px; margin-bottom: 6px;">💬 WhatsApp: +51 999 888 777</p>
+                    <p style="font-size: 13px; margin-bottom: 6px;">✉️ Email: contacto@consultoria.pe</p>
+                    <p style="font-size: 13px;">🕒 Lun - Vie: 8:30 a.m. a 6:00 p.m.</p>
+                </div>
+
+                <!-- Columna 3: Legal y Reclamaciones -->
+                <div class="footer-col text-center">
+                    <h3>Compromiso</h3>
+                    <p style="font-size: 13px; margin-bottom: 12px; color: #ccc;">Conforme a las normativas vigentes de protección al consumidor.</p>
+                    <a href="contacto.html#reclamaciones" class="enlace-libro" style="display: inline-block; text-align: center;">
+                        <img src="imagenes/libro.jpg" alt="Libro de Reclamaciones" style="width: 90px; margin: 0 auto 8px auto; display: block; border-radius: 4px;">
+                        <span style="font-size: 11px; color: #3399cc; text-decoration: underline;">Libro de Reclamaciones</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Copyright inferior -->
+            <div class="footer-bottom">
+                <div class="contenedor">
+                    <p>&copy; 2026 Asesoría & Consultoría Contable - Taller de Programación Web. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </footer>
+
+        <script src="js/calculadora.js"></script>
+        <script src="js/navegacion.js"></script>
+    </body>
+</html>

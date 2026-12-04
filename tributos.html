@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Servicios Contables y Administrativos - Simulador Tributario</title>
+        <link rel="stylesheet" href="estilos/estilos.css">
+    </head>
+    <body>
+        <header>
+            <div class="contenedor limpiar">
+                <div class="header-logo">
+                    <a href="index.html">
+                        <img src="imagenes/logo.jpg" alt="Logo" height="42">
+                    </a>
+                </div>
+                <a href="javascript:void(0);" class="icono-menu-movil" onclick="alternarMenuResponsive()">&#9776;</a>
+                <nav id="menuPrincipal">
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li class="menu-dropdown">
+                            <a href="nosotros.html">Nosotros &#9662;</a>
+                            <ul class="submenu">
+                                <li><a href="nosotros.html">Quiénes Somos</a></li>
+                                <li><a href="clientes.html">Clientes y Casos</a></li>
+                                <li><a href="noticias.html">Noticias</a></li>
+                                <li><a href="cronograma.html">Cronograma 2026</a></li>
+                                <li><a href="recursos.html">Recursos</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="servicios.html">Servicios</a></li>
+                        <li><a href="reclutamiento.html">Reclutamiento</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li class="menu-dropdown">
+                            <a href="calculadora.html" class="activo">Herramientas &#9662;</a>
+                            <ul class="submenu">
+                                <li><a href="calculadora.html">Calculadora de Honorarios</a></li>
+                                <li><a href="planillas.html">Simulador de Planillas</a></li>
+                                <li><a href="tributos.html">Simulador Tributario</a></li>
+                                <li><a href="liquidacion.html">Liquidación y CTS</a></li>
+                                <li><a href="intranet.html">Intranet Clientes</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="aviso-marquesina">
+            <marquee behavior="scroll" direction="left">
+                Herramienta Tributaria 2026: Evalúe su régimen recomendado, administre contingencias SUNAT y calcule multas con gradualidad.
+            </marquee>
+        </div>
+
+        <section class="banner">
+            <div class="contenedor">
+                <h2>Asistente de Regímenes y Multas SUNAT</h2>
+                <p>Determine el régimen tributario ideal y gestione el catálogo de infracciones con cálculo automatizado de gradualidad.</p>
+            </div>
+        </section>
+
+        <div class="contenedor seccion-principal">
+            <main>
+                <div class="bloque-blanco">
+                    <h2>1. Evaluador de Régimen Tributario</h2>
+                    <hr />
+                    <p>Ingrese su proyección de ingresos mensuales para identificar el régimen correspondiente:</p>
+                    <br />
+
+                    <form id="formRegimen">
+                        <div class="grupo-input">
+                            <label for="ingresoMensual">Ingresos Mensuales Estimados (S/):</label>
+                            <input type="number" id="ingresoMensual" min="1" step="0.01" placeholder="Ej. 6500" required>
+                        </div>
+
+                        <div class="grupo-input">
+                            <label>
+                                <input type="checkbox" id="emiteFactura"> Necesito emitir Facturas (además de boletas)
+                            </label>
+                        </div>
+
+                        <button type="button" id="btnEvaluarRegimen" class="btn">Evaluar Régimen</button>
+                    </form>
+
+                    <div id="resultadoRegimen" class="caja-resultado">
+                        <h3 id="tituloRegimen"></h3>
+                        <hr />
+                        <p id="descripcionRegimen"></p>
+                        <h4 id="cuotaEstimada"></h4>
+                    </div>
+                </div>
+
+                <div class="bloque-blanco">
+                    <h2>2. Gestor de Infracciones y Cálculo de Multa (UIT 2026: S/ 5,500)</h2>
+                    <hr />
+
+                    <div id="avisoEdicionInfraccion" class="aviso-edicion">
+                        <strong>Modo Edición Activo:</strong> Está actualizando una infracción tributaria. Guarde los cambios o cancele para volver al registro nuevo.
+                    </div>
+
+                    <form id="formInfraccion">
+                        <div class="grid-formulario">
+                            <div class="grupo-input">
+                                <label for="articuloInfraccion">Artículo / Numeral:</label>
+                                <input type="text" id="articuloInfraccion" placeholder="Ej. Art. 176 Num. 2" required>
+                            </div>
+
+                            <div class="grupo-input">
+                                <label for="categoriaInfraccion">Categoría de Infracción:</label>
+                                <select id="categoriaInfraccion" required>
+                                    <option value="Declaraciones">Declaraciones</option>
+                                    <option value="Libros Contables">Libros Contables</option>
+                                    <option value="Comprobantes">Comprobantes</option>
+                                    <option value="Registros RUC">Registros RUC</option>
+                                </select>
+                            </div>
+
+                            <div class="grupo-input">
+                                <label for="porcentajeUitInput">Porcentaje de UIT (%):</label>
+                                <input type="number" id="porcentajeUitInput" min="1" max="200" step="1" placeholder="Ej. 50" required>
+                            </div>
+
+                            <div class="grupo-input">
+                                <label for="tipoSubsanacion">Tipo de Subsanación (Gradualidad):</label>
+                                <select id="tipoSubsanacion">
+                                    <option value="0.90">Voluntaria antes de notificación (Rebaja 90%)</option>
+                                    <option value="0.50">Inducida dentro del plazo (Rebaja 50%)</option>
+                                    <option value="0">Sin subsanación (0% rebaja)</option>
+                                </select>
+                            </div>
+
+                            <div class="grupo-input campo-completo">
+                                <label for="descripcionInfraccion">Descripción de la Infracción:</label>
+                                <input type="text" id="descripcionInfraccion" placeholder="Ej. Presentar declaraciones rectificatorias fuera de plazo..." required>
+                            </div>
+                        </div>
+
+                        <div class="acciones-formulario">
+                            <button type="button" id="btnGuardarInfraccion" class="btn">Insertar Infracción</button>
+                            <button type="button" id="btnCancelarEdicionInf" class="btn btn-secundario" style="display: none;">Cancelar Edición</button>
+                            <button type="button" id="btnRestaurarInfracciones" class="btn btn-secundario">Restaurar Catálogo SUNAT</button>
+                        </div>
+                    </form>
+
+                    <div class="barra-herramientas-crud">
+                        <div class="grupo-input">
+                            <label for="buscadorInfraccion">Buscar por artículo o descripción:</label>
+                            <input type="text" id="buscadorInfraccion" placeholder="Ej. declarar, libros, RUC...">
+                        </div>
+
+                        <div class="grupo-input">
+                            <label for="filtroCategoriaInf">Filtrar por Categoría:</label>
+                            <select id="filtroCategoriaInf">
+                                <option value="TODAS">Todas las categorías</option>
+                                <option value="Declaraciones">Declaraciones</option>
+                                <option value="Libros Contables">Libros Contables</option>
+                                <option value="Comprobantes">Comprobantes</option>
+                                <option value="Registros RUC">Registros RUC</option>
+                            </select>
+                        </div>
+
+                        <div class="grupo-input">
+                            <label for="criterioOrdenInf">Ordenar Infracciones por:</label>
+                            <div style="display: flex; gap: 6px;">
+                                <select id="criterioOrdenInf">
+                                    <option value="multa-desc">Multa (Mayor a Menor)</option>
+                                    <option value="multa-asc">Multa (Menor a Mayor)</option>
+                                    <option value="articulo-asc">Artículo (A - Z)</option>
+                                    <option value="categoria-asc">Categoría (A - Z)</option>
+                                </select>
+                                <button type="button" id="btnOrdenarInfracciones" class="btn" style="padding: 8px 12px; white-space: nowrap;">Ordenar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Artículo</th>
+                                    <th>Categoría</th>
+                                    <th>Descripción de la Infracción</th>
+                                    <th>Base (% UIT)</th>
+                                    <th>Multa Base</th>
+                                    <th>Multa a Pagar</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpoInfracciones">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="resumenTributario" class="caja-resultado" style="display: block;">
+                        <h3>Consolidado de Contingencias y Matriz por Categoría</h3>
+                        <hr />
+                        <div class="grid-kpis">
+                            <div class="tarjeta-kpi">
+                                <span>Infracciones Evaluadas</span>
+                                <strong id="kpiCantidadInf">0</strong>
+                            </div>
+                            <div class="tarjeta-kpi">
+                                <span>Multa Base Acumulada</span>
+                                <strong id="kpiMultaBase">S/ 0.00</strong>
+                            </div>
+                            <div class="tarjeta-kpi">
+                                <span>Ahorro por Gradualidad</span>
+                                <strong id="kpiAhorroGradualidad">S/ 0.00</strong>
+                            </div>
+                        </div>
+                        <p id="kpiMultaNetaTexto" style="font-weight: bold; color: #103754; margin-top: 8px;"></p>
+
+                        <h4 class="subtitulo-matriz">Matriz Bidimensional: Impacto Económico por Categoría Tributaria</h4>
+                        <div class="tabla-contenedor" style="margin-bottom: 0;">
+                            <table class="tabla-matriz">
+                                <thead>
+                                    <tr>
+                                        <th>Categoría</th>
+                                        <th>Cantidad</th>
+                                        <th>Multa Base (S/)</th>
+                                        <th>Ahorro Gradualidad (S/)</th>
+                                        <th>Multa Neta (S/)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cuerpoMatrizTributos">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <aside>
+                <h3>Herramientas</h3>
+                <ul>
+                    <li><a href="calculadora.html">Calculadora de Honorarios</a></li>
+                    <li><a href="planillas.html">Simulador de Planillas</a></li>
+                    <li><a href="tributos.html" class="activo">Simulador Tributario</a></li>
+                    <li><a href="liquidacion.html">Liquidación y CTS</a></li>
+                    <li><a href="intranet.html">Intranet Clientes</a></li>
+                </ul>
+                <div id="caja-atencion">
+                    <h3>Referencia UIT 2026</h3>
+                    <p><strong>Valor UIT:</strong> S/ 5,500.00</p>
+                    <p>Las multas mostradas aplican para el Régimen General y MYPE Tributario.</p>
+                    <br />
+                    <a href="contacto.html" class="btn btn-bloque">Evitar Multas</a>
+                </div>
+            </aside>
+        </div>
+
+        <footer>
+            <div class="contenedor footer-grid">
+                <div class="footer-col">
+                    <h3>Nuestras Oficinas</h3>
+                    <p style="font-size: 13px; margin-bottom: 10px; color: #ccc;">Atención a nivel nacional para formalización y gestión contable.</p>
+                    <ul class="footer-enlaces">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="servicios.html">Nuestros Servicios</a></li>
+                        <li><a href="calculadora.html">Calculadora de Honorarios</a></li>
+                        <li><a href="contacto.html">Libro de Reclamaciones</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contacto y Central</h3>
+                    <p style="font-size: 13px; margin-bottom: 6px;">📞 Lima: (01) 451-9820</p>
+                    <p style="font-size: 13px; margin-bottom: 6px;">💬 WhatsApp: +51 999 888 777</p>
+                    <p style="font-size: 13px; margin-bottom: 6px;">✉️ Email: contacto@consultoria.pe</p>
+                    <p style="font-size: 13px;">🕒 Lun - Vie: 8:30 a.m. a 6:00 p.m.</p>
+                </div>
+
+                <div class="footer-col text-center">
+                    <h3>Compromiso</h3>
+                    <p style="font-size: 13px; margin-bottom: 12px; color: #ccc;">Conforme a las normativas vigentes de protección al consumidor.</p>
+                    <a href="contacto.html#reclamaciones" class="enlace-libro" style="display: inline-block; text-align: center;">
+                        <img src="imagenes/libro.jpg" alt="Libro de Reclamaciones" style="width: 90px; margin: 0 auto 8px auto; display: block; border-radius: 4px;">
+                        <span style="font-size: 11px; color: #3399cc; text-decoration: underline;">Libro de Reclamaciones</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="contenedor">
+                    <p>&copy; 2026 Asesoría & Consultoría Contable - Taller de Programación Web. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </footer>
+
+        <script src="js/tributos.js"></script>
+        <script src="js/navegacion.js"></script>
+    </body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Servicios Contables y Administrativos - Simulador de Planillas</title>
+        <link rel="stylesheet" href="estilos/estilos.css">
+    </head>
+    <body>
+        <header>
+            <div class="contenedor limpiar">
+                <div class="header-logo">
+                    <a href="index.html">
+                        <img src="imagenes/logo.jpg" alt="Logo" height="42">
+                    </a>
+                </div>
+                <a href="javascript:void(0);" class="icono-menu-movil" onclick="alternarMenuResponsive()">&#9776;</a>
+                <nav id="menuPrincipal">
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li class="menu-dropdown">
+                            <a href="nosotros.html">Nosotros &#9662;</a>
+                            <ul class="submenu">
+                                <li><a href="nosotros.html">Quiénes Somos</a></li>
+                                <li><a href="clientes.html">Clientes y Casos</a></li>
+                                <li><a href="noticias.html">Noticias</a></li>
+                                <li><a href="cronograma.html">Cronograma 2026</a></li>
+                                <li><a href="recursos.html">Recursos</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="servicios.html">Servicios</a></li>
+                        <li><a href="reclutamiento.html">Reclutamiento</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li class="menu-dropdown">
+                            <a href="calculadora.html" class="activo">Herramientas &#9662;</a>
+                            <ul class="submenu">
+                                <li><a href="calculadora.html">Calculadora de Honorarios</a></li>
+                                <li><a href="planillas.html">Simulador de Planillas</a></li>
+                                <li><a href="tributos.html">Simulador Tributario</a></li>
+                                <li><a href="liquidacion.html">Liquidación y CTS</a></li>
+                                <li><a href="intranet.html">Intranet Clientes</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="aviso-marquesina">
+            <marquee behavior="scroll" direction="left">
+                Módulo PLAME 2026: Gestione trabajadores con cálculo de sueldos netos, horas extras, retenciones AFP/ONP, aporte EsSalud (9%) y matriz consolidada por cargo.
+            </marquee>
+        </div>
+
+        <section class="banner">
+            <div class="contenedor">
+                <h2>Simulador de Planillas y Retenciones</h2>
+                <p>Inserte, busque, edite, ordene y elimine colaboradores con cálculo automatizado de boletas y matriz de costos laborales.</p>
+            </div>
+        </section>
+
+        <div class="contenedor seccion-principal">
+            <main>
+                <div class="bloque-blanco">
+                    <h2 id="tituloFormularioPlanilla">Registro de Trabajador en Planilla</h2>
+                    <hr />
+                    <p>Ingrese o actualice los datos del colaborador para calcular su boleta mensual (RMV referencial: S/ 1,025):</p>
+                    <br />
+
+                    <div id="avisoEdicionPlanilla" class="aviso-edicion">
+                        <strong>Modo Edición Activo:</strong> Está modificando los datos de un colaborador existente. Guarde los cambios o cancele para volver al registro nuevo.
+                    </div>
+
+                    <form id="formPlanilla">
+                        <div class="grid-formulario">
+                            <div class="grupo-input">
+                                <label for="dniTrabajador">DNI (8 dígitos):</label>
+                                <input type="text" id="dniTrabajador" maxlength="8" placeholder="Ej. 74521890" required>
+                            </div>
+
+                            <div class="grupo-input">
+                                <label for="nombreTrabajador">Nombre Completo del Trabajador:</label>
+                                <input type="text" id="nombreTrabajador" placeholder="Ej. Carlos Mendoza" required>
+                            </div>
+
+                            <div class="grupo-input">
+                                <label for="cargoTrabajador">Cargo / Área:</label>
+                                <select id="cargoTrabajador" required>
+                                    <option value="">-- Seleccione cargo --</option>
+                                    <option value="Administrativo">Asistente Administrativo (Bono S/ 150)</option>
+                                    <option value="Contable">Analista Contable (Bono S/ 300)</option>
+                                    <option value="Operativo">Personal Operativo (Sin bono adicional)</option>
+                                </select>
+                            </div>
+
+                            <div class="grupo-input">
+                                <label for="sueldoBase">Sueldo Base Mensual (S/):</label>
+                                <input type="number" id="sueldoBase" min="1025" step="0.01" placeholder="1500" required>
+                            </div>
+
+                            <div class="grupo-input">
+                                <label for="horasExtras">Horas Extras del Mes (+25%):</label>
+                                <input type="number" id="horasExtras" min="0" max="100" step="1" value="0" required>
+                            </div>
+
+                            <div class="grupo-input">
+                                <label for="sistemaPension">Sistema de Pensiones:</label>
+                                <select id="sistemaPension" required>
+                                    <option value="ONP">ONP (Descuento 13%)</option>
+                                    <option value="AFP">AFP Integra / Prima (Descuento 11.5%)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="acciones-formulario">
+                            <button type="button" id="btnAgregarTrabajador" class="btn">Agregar a Planilla</button>
+                            <button type="button" id="btnCancelarEdicion" class="btn btn-secundario" style="display: none;">Cancelar Edición</button>
+                            <button type="button" id="btnRestaurarDemo" class="btn btn-secundario">Restaurar Nómina Demo</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="bloque-blanco">
+                    <h3>Nómina Procesada (PLAME)</h3>
+                    <hr />
+
+                    <div class="barra-herramientas-crud">
+                        <div class="grupo-input">
+                            <label for="buscadorPlanilla">Buscar (Nombre, DNI o Cargo):</label>
+                            <input type="text" id="buscadorPlanilla" placeholder="Ej. Carlos, 7452, Contable...">
+                        </div>
+
+                        <div class="grupo-input">
+                            <label for="filtroPension">Filtrar por Pensión:</label>
+                            <select id="filtroPension">
+                                <option value="TODOS">Todos (ONP y AFP)</option>
+                                <option value="ONP">Solo ONP</option>
+                                <option value="AFP">Solo AFP</option>
+                            </select>
+                        </div>
+
+                        <div class="grupo-input">
+                            <label for="criterioOrdenPlanilla">Ordenar Nómina por:</label>
+                            <div style="display: flex; gap: 6px;">
+                                <select id="criterioOrdenPlanilla">
+                                    <option value="neto-desc">Sueldo Neto (Mayor a Menor)</option>
+                                    <option value="neto-asc">Sueldo Neto (Menor a Mayor)</option>
+                                    <option value="nombre-asc">Nombre (A - Z)</option>
+                                    <option value="cargo-asc">Cargo (A - Z)</option>
+                                </select>
+                                <button type="button" id="btnOrdenar" class="btn" style="padding: 8px 12px; white-space: nowrap;">Ordenar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="mensajeVacio" style="font-size: 13px; color: #666; display: none;">No hay trabajadores que coincidan con los criterios actuales.</p>
+
+                    <div class="tabla-contenedor">
+                        <table id="tablaPlanilla">
+                            <thead>
+                                <tr>
+                                    <th>DNI</th>
+                                    <th>Trabajador</th>
+                                    <th>Cargo / Pensión</th>
+                                    <th>Bruto (Base+Bono+H.E.)</th>
+                                    <th>Retención</th>
+                                    <th>EsSalud (9%)</th>
+                                    <th>Sueldo Neto</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpoTablaPlanilla">
+                                <!-- Filas generadas dinámicamente por DOM -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="resumenPlanilla" class="caja-resultado" style="display: block;">
+                        <h3>Consolidado Total y Análisis Bidimensional</h3>
+                        <hr />
+                        <div class="grid-kpis">
+                            <div class="tarjeta-kpi">
+                                <span>Trabajadores Visibles</span>
+                                <strong id="totalTrabajadores">0</strong>
+                            </div>
+                            <div class="tarjeta-kpi">
+                                <span>Total Retenciones (AFP/ONP)</span>
+                                <strong id="totalDescuentos">S/ 0.00</strong>
+                            </div>
+                            <div class="tarjeta-kpi">
+                                <span>Aporte EsSalud (9%)</span>
+                                <strong id="totalEsSalud">S/ 0.00</strong>
+                            </div>
+                            <div class="tarjeta-kpi">
+                                <span>Total Neto a Pagar</span>
+                                <strong id="totalNetoPagar">S/ 0.00</strong>
+                            </div>
+                            <div class="tarjeta-kpi">
+                                <span>Costo Total Empresa</span>
+                                <strong id="totalCostoEmpresa">S/ 0.00</strong>
+                            </div>
+                            <div class="tarjeta-kpi">
+                                <span>Promedio Sueldo Neto</span>
+                                <strong id="promedioNeto">S/ 0.00</strong>
+                            </div>
+                        </div>
+
+                        <h4 class="subtitulo-matriz">Matriz Bidimensional: Sueldo Neto por Cargo &times; Sistema Pensionario</h4>
+                        <div class="tabla-contenedor" style="margin-bottom: 0;">
+                            <table class="tabla-matriz">
+                                <thead>
+                                    <tr>
+                                        <th>Cargo / Área</th>
+                                        <th>Neto ONP (S/)</th>
+                                        <th>Neto AFP (S/)</th>
+                                        <th>Colaboradores</th>
+                                        <th>Subtotal Neto (S/)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cuerpoMatrizPlanilla">
+                                    <!-- Matriz calculada por la clase GestorPlanilla -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <aside>
+                <h3>Herramientas</h3>
+                <ul>
+                    <li><a href="calculadora.html">Calculadora de Honorarios</a></li>
+                    <li><a href="planillas.html" class="activo">Simulador de Planillas</a></li>
+                    <li><a href="tributos.html">Simulador Tributario</a></li>
+                    <li><a href="liquidacion.html">Liquidación y CTS</a></li>
+                    <li><a href="intranet.html">Intranet Clientes</a></li>
+                </ul>
+                <div id="caja-atencion">
+                    <h3>Parámetros Legales</h3>
+                    <p><strong>RMV 2026:</strong> S/ 1,025.00</p>
+                    <p><strong>ONP:</strong> 13.0% fijo.</p>
+                    <p><strong>AFP:</strong> 11.5% referencial.</p>
+                    <p><strong>EsSalud:</strong> 9.0% (empleador).</p>
+                    <p><strong>Horas Extras:</strong> Recargo 25%.</p>
+                    <br />
+                    <a href="contacto.html" class="btn btn-bloque">Consultar Especialista</a>
+                </div>
+            </aside>
+        </div>
+
+        <footer>
+            <div class="contenedor footer-grid">
+                <div class="footer-col">
+                    <h3>Nuestras Oficinas</h3>
+                    <p style="font-size: 13px; margin-bottom: 10px; color: #ccc;">Atención a nivel nacional para formalización y gestión contable.</p>
+                    <ul class="footer-enlaces">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="servicios.html">Nuestros Servicios</a></li>
+                        <li><a href="calculadora.html">Calculadora de Honorarios</a></li>
+                        <li><a href="contacto.html">Libro de Reclamaciones</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contacto y Central</h3>
+                    <p style="font-size: 13px; margin-bottom: 6px;">📞 Lima: (01) 451-9820</p>
+                    <p style="font-size: 13px; margin-bottom: 6px;">💬 WhatsApp: +51 999 888 777</p>
+                    <p style="font-size: 13px; margin-bottom: 6px;">✉️ Email: contacto@consultoria.pe</p>
+                    <p style="font-size: 13px;">🕒 Lun - Vie: 8:30 a.m. a 6:00 p.m.</p>
+                </div>
+
+                <div class="footer-col text-center">
+                    <h3>Compromiso</h3>
+                    <p style="font-size: 13px; margin-bottom: 12px; color: #ccc;">Conforme a las normativas vigentes de protección al consumidor.</p>
+                    <a href="contacto.html#reclamaciones" class="enlace-libro" style="display: inline-block; text-align: center;">
+                        <img src="imagenes/libro.jpg" alt="Libro de Reclamaciones" style="width: 90px; margin: 0 auto 8px auto; display: block; border-radius: 4px;">
+                        <span style="font-size: 11px; color: #3399cc; text-decoration: underline;">Libro de Reclamaciones</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="contenedor">
+                    <p>&copy; 2026 Asesoría & Consultoría Contable - Taller de Programación Web. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </footer>
+        <script src="js/planillas.js"></script>
+        <script src="js/navegacion.js"></script>
+    </body>
+</html>
